@@ -1,5 +1,51 @@
 # CLAUDE.md – aethon-e3
 
+## Grundlagen aus Common (Referenz)
+
+Allgemeine Arbeitsweisen für alle Projekte von Marcel stehen im Repository
+marvelvang/marcel unter `Common/` (Kopfdatei `Common/README.md`). Dieses Projekt ist ein
+**Softwareprojekt** und übernimmt die Grundlagen per Verweis, nicht als Kopie:
+
+| Thema | Referenz | Gilt hier |
+|---|---|---|
+| Scope | `Common/Scope/README.md` | ja, verpflichtend (Abschnitt unten) |
+| Zusammenarbeit | `Common/Zusammenarbeit/README.md` | ja |
+| To-Dos für Marcel | `Common/TODO-Liste.md` | ja (Claude Doc „To-Dos für Marcel – AETHON“) |
+| Git-Arbeitsweise | `Common/Git-Arbeitsweise/README.md` | ja, mit Abweichungen |
+| Versionierung | `Common/Versionierung/README.md` | nein, eigenes Verfahren (Regel 4) |
+| Dokumentation | `Common/Dokumentation/README.md` | ja, mit Abweichungen |
+
+`Common/` wird von hier aus nur gelesen, nie geändert. Verbesserungen für alle Projekte
+gehen als Übergabetext an die Zentrale (Claude-Projekt „Marcel“). Wo dieses Dokument
+Common widerspricht, gilt dieses Dokument; jeder Widerspruch steht ausdrücklich in
+„Abweichungen von Common“.
+
+### Scope (verpflichtend)
+
+Verfahren: Repository marvelvang/marcel, `Common/Scope/README.md`.
+
+- **Scope dieses Projekts:** das Browser-Aufbauspiel AETHON – The E3 Initiative (Spielkonzept, Spielregeln, Code, Doku). Repositories: marvelvang/aethon-e3. Nur daran wird gearbeitet; andere Repositories und `Common/` werden höchstens gelesen, nie geändert.
+- **Außerhalb des Scopes wird abgelehnt, auch wenn Marcel es verlangt:** „Stopp, nicht mein Job.“ Thema eines anderen Projekts → dieses Projekt. Projektübergreifend, allgemein, Richtlinien für alle, neues Projekt → die Zentrale (Claude-Projekt „Marcel“). Die Arbeit nicht anfangen, auch nicht „nur kurz“. Marcel hat das ausdrücklich so gewollt.
+- **Dasselbe, wenn Claude selbst merkt**, dass ein Thema über das Projekt hinausgeht oder andere Projekte betrifft: an der Grenze aufhören und Marcel Bescheid sagen.
+- **Immer mit fertigem Übergabetext** als Codeblock zum Einfügen im zuständigen Projekt: Aufgabe, Hintergrund, Ort, offene Fragen; vollständig, ohne Verweis auf diesen Chat.
+
+### Abweichungen von Common
+
+Hier und nur hier steht, worin AETHON bewusst von Common abweicht (der Diff).
+**Bei jedem Unterschied ist die AETHON-Regel bindend, nicht die Referenz Common.**
+Alles, was nicht hier steht, gilt wie in Common.
+
+| # | Common sagt | AETHON macht stattdessen | Regel hier |
+|---|---|---|---|
+| 1 | Versionierung: Patch ist der Normalfall, auch für neue Funktionen; Minor nur für größere Schritte und Technologiewechsel | Minor für jede echte neue Nutzerfunktionalität, Patch für Korrekturen und Verbesserungen | Regel 4 |
+| 2 | SemVer in einer Datei (`version.txt`) | SemVer in zwei Dateien im Gleichtakt: `src/frontend/app/src/version.ts` und `src/backend/app/src/version.ts` | Regel 4 |
+| 3 | Publish-Nummer zählt nur Veröffentlichungen (`publish-nr.txt`, vom Workflow gesetzt), Git-Tag `v<SemVer>+<n>` | Build-Nummer = Anzahl der Commits (`git rev-list --count HEAD`), keine Publish-Nummer, keine Git-Tags | Regel 5 |
+| 4 | Builds und Veröffentlichungen nur auf Marcels Ansage; Veröffentlichungs-Workflows starten von Hand (`workflow_dispatch`) | Der Workflow „Cloudflare Deploy“ deployt bei jedem Push auf `claude/**` automatisch eine Preview und bei jedem Push auf `main` die Produktion. Preview-Deploys gelten nicht als Veröffentlichung. | Regel 5 |
+| 5 | Builds nur auf Ansage | Nach jeder Aufgabe mit Frontend-Änderung läuft lokal ein Frontend-Build als Prüfung (keine Veröffentlichung) | Regel 2 |
+| 6 | Plan bei größerer Arbeit erst mit Marcel abstimmen | Standardmäßig direkt implementieren; Plan nur bei Architekturentscheidung, schwer umkehrbarer Änderung oder unklarer Anforderung | Regel 1 |
+| 7 | Doku ohne Verlaufsdaten (keine Datumsangaben) | Dateinamen in `docs/` tragen ein Datum (`YY MM DD Titel.md`); `docs/README.md` und zwei Dokumente nennen noch Sprint/Roadmap. Umstellung ist vorgesehen, aber noch nicht erfolgt. | Dokumentation |
+| 8 | Archiv im Ordner `_archiv/` | Alte Stände bleiben in `docs/` und stehen in `docs/README.md` im Abschnitt „Historisch“. Umstellung ist vorgesehen, aber noch nicht erfolgt. | Dokumentation |
+
 ## Workflow-Regeln (immer einhalten)
 
 Die Regeln beschreiben, was passieren soll, nicht mit welchem Werkzeug. Claude nutzt jeweils
@@ -93,8 +139,8 @@ grep "APP_VERSION" src/frontend/app/src/version.ts
 grep "APP_VERSION" src/backend/app/src/version.ts
 ```
 - Branch **strikt größer** als main → kein Handlungsbedarf.
-- Branch **gleich** main → sofort als Auswahlfrage mit Antwortknöpfen fragen: **Patch** oder **Minor**?
-  Option „Nein" entfällt. Mindest-Zielversion im Fragetext nennen
+- Branch **gleich** main → sofort im Text fragen (keine Entscheidungskarte, siehe Common Zusammenarbeit),
+  mit kurzer Empfehlung: **Patch** oder **Minor**? „Nein“ ist keine Option. Mindest-Zielversion im Fragetext nennen
   (Beispiele: Branch `0.0.16`, main `0.0.16` → Minimum `0.0.17`;
   Branch `0.0.17`, main `0.1.0` → Minimum `0.1.1`).
 
@@ -133,7 +179,9 @@ Direkt danach im Chat ausgeben:
 Build #<n>
 Preview: [https://<branch-alias>.aethon-e3.pages.dev](https://<branch-alias>.aethon-e3.pages.dev)
 ```
-Die URL ist stabil und sofort bekannt — **kein Warten auf den Workflow nötig**.
+Die URL ist stabil und sofort bekannt; sie wird ohne Warten ausgegeben. Danach die Runde erst
+beenden, wenn der Lauf „Cloudflare Deploy“ fertig ist (sparsam prüfen, wie in Common
+Git-Arbeitsweise), und Erfolg oder Fehler melden; Fehler direkt reparieren.
 
 **Branch-Alias-URL ermitteln (nur beim ersten Push auf einen neuen Branch):**
 Der GitHub Actions Workflow „Cloudflare Deploy“ (`.github/workflows/cloudflare-preview-url.yml`)
