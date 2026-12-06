@@ -1,50 +1,31 @@
 # CLAUDE.md – aethon-e3
 
-## Grundlagen aus Common (Referenz)
+## Common (verbindlich)
 
-Allgemeine Arbeitsweisen für alle Projekte von Marcel stehen im Repository
-marvelvang/marcel unter `Common/` (Kopfdatei `Common/README.md`). Dieses Projekt ist ein
-**Softwareprojekt** und übernimmt die Grundlagen per Verweis, nicht als Kopie:
+Dieses Projekt folgt **Common** aus dem Repository marvelvang/marcel, Branch `main`, Kopfdatei `Common/README.md`. Es gilt immer der aktuelle Stand dort. Vor der ersten Arbeit in einer Sitzung liest Claude die Kopfdatei und die übernommenen Themen. Kann Claude Common nicht lesen, sagt es Marcel das und arbeitet nicht auf Annahmen.
 
-| Thema | Referenz | Gilt hier |
-|---|---|---|
-| Scope | `Common/Scope/README.md` | ja, verpflichtend (Abschnitt unten) |
-| Zusammenarbeit | `Common/Zusammenarbeit/README.md` | ja |
-| To-Dos für Marcel | `Common/TODO-Liste.md` | ja (Claude Doc „To-Dos für Marcel – AETHON“) |
-| Git-Arbeitsweise | `Common/Git-Arbeitsweise/README.md` | ja, mit Abweichungen |
-| Versionierung | `Common/Versionierung/README.md` | nein, eigenes Verfahren (Regel 4) |
-| Dokumentation | `Common/Dokumentation/README.md` | ja, mit Abweichungen |
+- **Projektart:** steht in `PROJECT.md` (Common/Projektdatei.md)
+- **Übernommene Themen:** Scope, Geheim, Projektdatei, Projektanweisung, Zusammenarbeit, Arbeiten auf dem PC, TODO-Liste, Handbuch, Git-Arbeitsweise, Versionierung, Dokumentation, Apps
+- **Scope (verpflichtend):** das Browser-Aufbauspiel AETHON – The E3 Initiative (Spielkonzept, Spielregeln, Code, Doku). Repositories: marvelvang/aethon-e3; marvelvang/marcel nur lesend für Common. Alles andere: „Stopp, nicht mein Job“, mit Übergabetext (`Common/Scope/README.md`).
+- **Zuletzt mit Common abgeglichen:** 50b60e6
 
-`Common/` wird von hier aus nur gelesen, nie geändert. Verbesserungen für alle Projekte
-gehen als Übergabetext an die Zentrale (Claude-Projekt „Marcel“). Wo dieses Dokument
-Common widerspricht, gilt dieses Dokument; jeder Widerspruch steht ausdrücklich in
-„Abweichungen von Common“.
+**Werte dieses Projekts** (was Common pro Projekt offenlässt; welche das sind, sagt jedes Thema im Abschnitt „In ein Projekt übernehmen“)
+- TODO-Liste: Claude Doc „To-Dos für Marcel – AETHON“, https://claude.ai/artifact/8cKogMHLrfANSCduMKRt1K
+- Handbuch: Claude Doc „Handbuch – AETHON“; gibt es noch nicht, der Koordinator legt es mit dem ersten Abschnitt an
+- Git-Arbeitsweise: Branches und Pull Requests: ja, für Code. Reine Doku- und Konzeptarbeit geht direkt auf `main` (Abschnitt „Git“ unten).
+- Zusammenarbeit › Programmiersprache: Den Code (TypeScript) pflegt Claude; Marcel steuert und prüft.
+- Versionierung: Ort der SemVer `src/frontend/app/src/version.ts` und `src/backend/app/src/version.ts` (im Gleichtakt); kein Zähler (Abweichung unten)
+- Dokumentation: Doku-Ordner `docs/`, Einstieg `docs/README.md`; kein Archivordner (Abweichung unten)
 
-### Scope (verpflichtend)
-
-Verfahren: Repository marvelvang/marcel, `Common/Scope/README.md`.
-
-- **Scope dieses Projekts:** das Browser-Aufbauspiel AETHON – The E3 Initiative (Spielkonzept, Spielregeln, Code, Doku). Repositories: marvelvang/aethon-e3. Nur daran wird gearbeitet; andere Repositories und `Common/` werden höchstens gelesen, nie geändert.
-- **Außerhalb des Scopes wird abgelehnt, auch wenn Marcel es verlangt:** „Stopp, nicht mein Job.“ Thema eines anderen Projekts → dieses Projekt. Projektübergreifend, allgemein, Richtlinien für alle, neues Projekt → die Zentrale (Claude-Projekt „Marcel“). Die Arbeit nicht anfangen, auch nicht „nur kurz“. Marcel hat das ausdrücklich so gewollt.
-- **Dasselbe, wenn Claude selbst merkt**, dass ein Thema über das Projekt hinausgeht oder andere Projekte betrifft: an der Grenze aufhören und Marcel Bescheid sagen.
-- **Immer mit fertigem Übergabetext** als Codeblock zum Einfügen im zuständigen Projekt: Aufgabe, Hintergrund, Ort, offene Fragen; vollständig, ohne Verweis auf diesen Chat.
-
-### Abweichungen von Common
-
-Hier und nur hier steht, worin AETHON bewusst von Common abweicht (der Diff).
-**Bei jedem Unterschied ist die AETHON-Regel bindend, nicht die Referenz Common.**
-Alles, was nicht hier steht, gilt wie in Common.
-
-| # | Common sagt | AETHON macht stattdessen | Regel hier |
-|---|---|---|---|
-| 1 | Versionierung: Patch ist der Normalfall, auch für neue Funktionen; Minor nur für größere Schritte und Technologiewechsel | Minor für jede echte neue Nutzerfunktionalität, Patch für Korrekturen und Verbesserungen | Regel 4 |
-| 2 | SemVer in einer Datei (`version.txt`) | SemVer in zwei Dateien im Gleichtakt: `src/frontend/app/src/version.ts` und `src/backend/app/src/version.ts` | Regel 4 |
-| 3 | Publish-Nummer zählt nur Veröffentlichungen (`publish-nr.txt`, vom Workflow gesetzt), Git-Tag `v<SemVer>+<n>` | Build-Nummer = Anzahl der Commits (`git rev-list --count HEAD`), keine Publish-Nummer, keine Git-Tags | Regel 5 |
-| 4 | Builds und Veröffentlichungen nur auf Marcels Ansage; Veröffentlichungs-Workflows starten von Hand (`workflow_dispatch`) | Der Workflow „Cloudflare Deploy“ deployt bei jedem Push auf `claude/**` automatisch eine Preview und bei jedem Push auf `main` die Produktion. Preview-Deploys gelten nicht als Veröffentlichung. | Regel 5 |
-| 5 | Builds nur auf Ansage | Nach jeder Aufgabe mit Frontend-Änderung läuft lokal ein Frontend-Build als Prüfung (keine Veröffentlichung) | Regel 2 |
-| 6 | Plan bei größerer Arbeit erst mit Marcel abstimmen | Standardmäßig direkt implementieren; Plan nur bei Architekturentscheidung, schwer umkehrbarer Änderung oder unklarer Anforderung | Regel 1 |
-| 7 | Doku ohne Verlaufsdaten (keine Datumsangaben) | Dateinamen in `docs/` tragen ein Datum (`YY MM DD Titel.md`); `docs/README.md` und zwei Dokumente nennen noch Sprint/Roadmap. Umstellung ist vorgesehen, aber noch nicht erfolgt. | Dokumentation |
-| 8 | Archiv im Ordner `_archiv/` | Alte Stände bleiben in `docs/` und stehen in `docs/README.md` im Abschnitt „Historisch“. Umstellung ist vorgesehen, aber noch nicht erfolgt. | Dokumentation |
+**Abweichungen von Common** (nur bei Themen, die Common als „überschreibbar“ kennzeichnet; dann gelten sie vor Common, spezifisch vor allgemein. Alles andere, auch nicht eingetragene Widersprüche, gilt wie in Common)
+- Versionierung › SemVer (Patch als Normalfall): Minor für jede echte neue Nutzerfunktionalität, Patch für Korrekturen und Verbesserungen (Regel 4). Grund: bisheriges AETHON-Verfahren; Marcel will die Versionierung noch diskutieren.
+- Versionierung › Ort der SemVer (`version.txt`): zwei Dateien im Gleichtakt, `src/frontend/app/src/version.ts` und `src/backend/app/src/version.ts` (Regel 4). Grund: Frontend und Backend lesen ihre Version jeweils aus dem eigenen Paket.
+- Versionierung › Publish-Nummer und Git-Tag: Build-Nummer = Anzahl der Commits (`git rev-list --count HEAD`), keine Publish-Nummer, keine Git-Tags (Regel 5). Grund: Jeder Push wird automatisch deployt, die Commit-Zahl macht jeden Deploy eindeutig.
+- Git-Arbeitsweise › Bauen und Veröffentlichen (Builds nur auf Ansage, Workflows von Hand): Der Workflow „Cloudflare Deploy“ deployt bei jedem Push auf `claude/**` automatisch eine Preview und bei jedem Push auf `main` die Produktion; Preview-Deploys gelten nicht als Veröffentlichung (Regel 5). Grund: Marcel testet jeden Stand sofort im Browser, auch vom Handy.
+- Git-Arbeitsweise › Bauen und Veröffentlichen (Builds nur auf Ansage): Nach jeder Aufgabe mit Frontend-Änderung läuft lokal ein Frontend-Build als Prüfung, keine Veröffentlichung (Regel 2). Grund: Fehler fallen vor dem Push auf statt erst im Deploy.
+- Zusammenarbeit › Arbeitsweise (Plan abstimmen, dann umsetzen): Standardmäßig direkt implementieren; Plan nur bei Architekturentscheidung, schwer umkehrbarer Änderung oder unklarer Anforderung (Regel 1). Grund: Marcels Wunsch für dieses Projekt.
+- Dokumentation › keine Verlaufsdaten: Dateinamen in `docs/` tragen ein Datum (`YY MM DD Titel.md`); `docs/README.md` und zwei Dokumente nennen noch Sprint/Roadmap. Grund: Altbestand; Umstellung vorgesehen, noch nicht erfolgt.
+- Dokumentation › Archiv (`_archiv/`): Alte Stände bleiben in `docs/` und stehen in `docs/README.md` im Abschnitt „Historisch“. Grund: Altbestand; Umstellung vorgesehen, noch nicht erfolgt.
 
 ## Workflow-Regeln (immer einhalten)
 
