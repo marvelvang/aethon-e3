@@ -2,29 +2,20 @@
 
 ## Common (verbindlich)
 
-Dieses Projekt folgt **Common** aus dem Repository marvelvang/marcel, Branch `main`, Kopfdatei `Common/README.md`. Es gilt immer der aktuelle Stand dort. Vor der ersten Arbeit in einer Sitzung liest Claude die Kopfdatei und die übernommenen Themen. Kann Claude Common nicht lesen, sagt es Marcel das und arbeitet nicht auf Annahmen.
+Dieses Projekt folgt **Common** aus dem Repository marvelvang/marcel, Branch `main`, Kopfdatei `Common/README.md`, immer im aktuellen Stand. Claude liest zu Beginn jeder Aufgabe die Kopfdatei und die Themen, die für die Projektart (`PROJECT.md`) gelten, und prüft kurz, ob dieser Block noch dazu passt (Abschnitt „Abweichungen und Vorrang“); kann es Common nicht lesen, sagt es Marcel das und arbeitet nicht auf Annahmen. Hier steht nur, was Common nicht weiß: die Angaben zu diesem Projekt und die Abweichungen.
 
-- **Projektart:** steht in `PROJECT.md` (Common/Projektdatei.md)
-- **Übernommene Themen:** Scope, Geheim, Projektdatei, Projektanweisung, Zusammenarbeit, Arbeiten auf dem PC, TODO-Liste, Handbuch, Git-Arbeitsweise, Versionierung, Dokumentation, Apps
 - **Scope (verpflichtend):** das Browser-Aufbauspiel AETHON – The E3 Initiative (Spielkonzept, Spielregeln, Code, Doku). Repositories: marvelvang/aethon-e3; marvelvang/marcel nur lesend für Common. Alles andere: „Stopp, nicht mein Job“, mit Übergabetext (`Common/Scope/README.md`).
-- **Zuletzt mit Common abgeglichen:** 50b60e6
+- TODO-Liste: https://claude.ai/artifact/8cKogMHLrfANSCduMKRt1K
+- Git-Arbeitsweise: Branches und Pull Requests: ja (für Code; reine Doku- und Konzeptarbeit wie in Common direkt auf `main`)
+- Versionierung: SemVer in `src/frontend/app/src/version.ts` und `src/backend/app/src/version.ts`, beide im Gleichtakt (Regel 4)
 
-**Werte dieses Projekts** (was Common pro Projekt offenlässt; welche das sind, sagt jedes Thema im Abschnitt „In ein Projekt übernehmen“)
-- TODO-Liste: Claude Doc „To-Dos für Marcel – AETHON“, https://claude.ai/artifact/8cKogMHLrfANSCduMKRt1K
-- Handbuch: Claude Doc „Handbuch – AETHON“; gibt es noch nicht, der Koordinator legt es mit dem ersten Abschnitt an
-- Git-Arbeitsweise: Branches und Pull Requests: ja, für Code. Reine Doku- und Konzeptarbeit geht direkt auf `main` (Abschnitt „Git“ unten).
-- Zusammenarbeit › Programmiersprache: Den Code (TypeScript) pflegt Claude; Marcel steuert und prüft.
-- Versionierung: Ort der SemVer `src/frontend/app/src/version.ts` und `src/backend/app/src/version.ts` (im Gleichtakt); kein Zähler (Abweichung unten)
-- Dokumentation: Doku-Ordner `docs/`, Einstieg `docs/README.md`; kein Archivordner (Abweichung unten)
-
-**Abweichungen von Common** (nur bei Themen, die Common als „überschreibbar“ kennzeichnet; dann gelten sie vor Common, spezifisch vor allgemein. Alles andere, auch nicht eingetragene Widersprüche, gilt wie in Common)
+**Abweichungen von Common** (nur bei überschreibbaren Themen; alles andere gilt wie in Common)
 - Versionierung › SemVer (Patch als Normalfall): Minor für jede echte neue Nutzerfunktionalität, Patch für Korrekturen und Verbesserungen (Regel 4). Grund: bisheriges AETHON-Verfahren; Marcel will die Versionierung noch diskutieren.
-- Versionierung › Ort der SemVer (`version.txt`): zwei Dateien im Gleichtakt, `src/frontend/app/src/version.ts` und `src/backend/app/src/version.ts` (Regel 4). Grund: Frontend und Backend lesen ihre Version jeweils aus dem eigenen Paket.
-- Versionierung › Publish-Nummer und Git-Tag: Build-Nummer = Anzahl der Commits (`git rev-list --count HEAD`), keine Publish-Nummer, keine Git-Tags (Regel 5). Grund: Jeder Push wird automatisch deployt, die Commit-Zahl macht jeden Deploy eindeutig.
-- Git-Arbeitsweise › Bauen und Veröffentlichen (Builds nur auf Ansage, Workflows von Hand): Der Workflow „Cloudflare Deploy“ deployt bei jedem Push auf `claude/**` automatisch eine Preview und bei jedem Push auf `main` die Produktion; Preview-Deploys gelten nicht als Veröffentlichung (Regel 5). Grund: Marcel testet jeden Stand sofort im Browser, auch vom Handy.
-- Git-Arbeitsweise › Bauen und Veröffentlichen (Builds nur auf Ansage): Nach jeder Aufgabe mit Frontend-Änderung läuft lokal ein Frontend-Build als Prüfung, keine Veröffentlichung (Regel 2). Grund: Fehler fallen vor dem Push auf statt erst im Deploy.
+- Versionierung › Publish-Nummer und Git-Tag: Build-Nummer = Anzahl der Commits (`git rev-list --count HEAD`), keine Publish-Nummer, kein Zähler, keine Git-Tags (Regel 5). Grund: Jeder Push wird automatisch deployt, die Commit-Zahl macht jeden Deploy eindeutig.
+- Git-Arbeitsweise › Bauen und Veröffentlichen (nur auf Ansage, Workflows von Hand): Der Workflow „Cloudflare Deploy“ deployt bei jedem Push auf `claude/**` automatisch eine Preview und bei jedem Push auf `main` die Produktion; Preview-Deploys gelten nicht als Veröffentlichung (Regel 5). Grund: Marcel testet jeden Stand sofort im Browser, auch vom Handy.
+- Git-Arbeitsweise › Bauen und Veröffentlichen (nur auf Ansage): Nach jeder Aufgabe mit Frontend-Änderung läuft lokal ein Frontend-Build als Prüfung, keine Veröffentlichung (Regel 2). Grund: Fehler fallen vor dem Push auf statt erst im Deploy.
 - Zusammenarbeit › Arbeitsweise (Plan abstimmen, dann umsetzen): Standardmäßig direkt implementieren; Plan nur bei Architekturentscheidung, schwer umkehrbarer Änderung oder unklarer Anforderung (Regel 1). Grund: Marcels Wunsch für dieses Projekt.
-- Dokumentation › keine Verlaufsdaten: Dateinamen in `docs/` tragen ein Datum (`YY MM DD Titel.md`); `docs/README.md` und zwei Dokumente nennen noch Sprint/Roadmap. Grund: Altbestand; Umstellung vorgesehen, noch nicht erfolgt.
+- Dokumentation › Keine Verlaufsdaten: Dateinamen in `docs/` tragen ein Datum (`YY MM DD Titel.md`); `docs/README.md` und zwei Dokumente nennen noch Sprint/Roadmap. Grund: Altbestand; Umstellung vorgesehen, noch nicht erfolgt.
 - Dokumentation › Archiv (`_archiv/`): Alte Stände bleiben in `docs/` und stehen in `docs/README.md` im Abschnitt „Historisch“. Grund: Altbestand; Umstellung vorgesehen, noch nicht erfolgt.
 
 ## Workflow-Regeln (immer einhalten)
@@ -187,14 +178,11 @@ Repository Settings → Secrets → Actions → zwei Secrets:
 
 ## Dokumentation
 
-- Doku liegt ausschließlich in `docs/`. Konzeption und Dokumentation auf Deutsch.
+Eigene Regeln zusätzlich zu Common/Dokumentation:
 - Einstieg ist `docs/README.md` (Übersicht aller Dokumente). Neue Dokumente dort eintragen, historisch gewordene in den Abschnitt „Historisch“ verschieben.
-- Ins Repo gehört nur Dauerhaftes (Konzepte, Vision, Spielregeln, Architektur). Verlaufsinformationen wie To-Dos, Arbeitspläne oder Zwischenstände gehören nicht ins Repo.
 - Jedes Dokument ist alleinige Quelle für sein Thema; andere Dokumente verweisen darauf, statt Inhalte zu duplizieren.
-- Maßgeblich für Ressourcen, Gebäude und Regeln: `docs/26 11 22 Spielregeln Ist-Stand.md`. Bei Regeländerungen im Code dieses Dokument mitziehen.
-- Doku, die zu einer Codeänderung auf einem Feature-Branch gehört (vor allem Werte und Regeln im Spielregeln-Dokument), kommt **in denselben PR** wie der Code. So landen Werte und Regeln gemeinsam mit dem Code auf `main`. Reine Konzepte für Kommendes gehen weiterhin direkt auf `main`.
+- Maßgeblich für Ressourcen, Gebäude und Regeln: `docs/26 11 22 Spielregeln Ist-Stand.md`. Bei Regeländerungen im Code dieses Dokument im selben PR mitziehen.
 - Dokumente gezielt patchen statt komplett neu schreiben, damit keine Inhalte verloren gehen.
-- Doku-/Konzeptarbeit geht direkt auf `main`, ohne PR und ohne Versionserhöhung. PRs nur für Codeänderungen (siehe Git). Ausnahme: Doku zu Code auf einem Feature-Branch (siehe oben).
 
 ## Umgebungs-Setup (SessionStart-Hook)
 
@@ -288,11 +276,7 @@ cd src/shared/engine && bun test
 
 ## Git
 
-- Main-Branch: `main`
-- Feature-Branches: `claude/<beschreibung>` oder ähnlich
-- Codeänderungen: niemals direkt auf `main` pushen, immer über Feature-Branch und PR
-- Reine Doku-/Konzeptarbeit (nur `docs/`, `CLAUDE.md`, keine Softwareänderung): direkt auf `main` committen und pushen, kein PR, keine Versionserhöhung
-- Doku zu Code auf einem Feature-Branch: im selben PR wie der Code (siehe Abschnitt Dokumentation)
+Branches und PRs wie in Common/Git-Arbeitsweise; Feature-Branches heißen `claude/<beschreibung>`.
 
 ### Committen und Pushen nach Implementierung
 Nach Abschluss jeder Implementierungsaufgabe direkt committen und pushen –
